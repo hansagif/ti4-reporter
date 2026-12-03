@@ -23,33 +23,41 @@ function setup(season) {
 }
 
 for (const season of ['season2', 'season2-simulation']) {
-    test(`${season}: six columns, winning and active icons, unique played races and finished-only points`, () => {
+    test(`${season}: seven columns with separate win, ongoing, finished and all-race icons`, () => {
         const { run, tbody, html } = setup(season);
         const header = html.match(/<table id="standings-table">([\s\S]*?)<\/thead>/)[1];
-        assert.equal((header.match(/<th[ >]/g) || []).length, 6);
-        assert.match(header, /Started Games/);
-        assert.match(header, /Races Played/);
+        const headers = [...header.matchAll(/<th[^>]*>([^<]*)<\/th>/g)].map(match => match[1]);
+        assert.deepEqual(headers, ['#', 'Player', 'Win', 'Ongoing Games', 'Finished Games', 'All Races Played', 'Total Points']);
         run(`
             playersData = [{player_name: 'Alice'}, {player_name: 'Bob'}];
             gamesData = [
-                {player_name:'Alice', status:'finished', race:'Arborec', winner:'true', totalPts:15, vp:10},
-                {player_name:'Alice', status:'finished', race:'Arborec', winner:'true', totalPts:15, vp:10},
-                {player_name:'Alice', status:'ongoing', race:'Nomad', totalPts:8, vp:4},
+                {player_name:'Alice', game_id:'G01', status:'finished', race:'Arborec', winner:'true', totalPts:15, vp:10},
+                {player_name:'Alice', game_id:'G02', status:'finished', race:'Arborec', winner:'false', totalPts:8, vp:8},
+                {player_name:'Alice', game_id:'G03', status:'ongoing', race:'Nomad', totalPts:8, vp:4},
                 {player_name:'Alice', status:'scheduled', race:'Winnu', totalPts:0, vp:0},
                 {player_name:'Alice', status:'abandoned', race:'Crimson', totalPts:0, vp:0}
             ];
             renderStandings();
         `);
         assert.doesNotMatch(tbody.innerHTML, /⭐/u);
-        assert.equal((tbody.innerHTML.match(/<img /g) || []).length, 5);
-        assert.equal((tbody.innerHTML.match(/role="tooltip">Won: Arborec/g) || []).length, 2);
-        assert.equal((tbody.innerHTML.match(/role="tooltip">Playing: Nomad/g) || []).length, 1);
-        assert.match(tbody.innerHTML, /role="tooltip">Arborec/);
-        assert.match(tbody.innerHTML, /role="tooltip">Nomad/);
+        const firstRow = tbody.innerHTML.match(/<tr>([\s\S]*?)<\/tr>/)[1];
+        const cells = [...firstRow.matchAll(/<td(?: [^>]*)?>([\s\S]*?)<\/td>/g)].map(match => match[1]);
+        assert.equal(cells.length, 7);
+        assert.equal(cells[1], 'Alice');
+        assert.match(cells[2], /Won: Arborec - G01/);
+        assert.doesNotMatch(cells[2], /G02/);
+        assert.match(cells[3], /Playing: Nomad - G03/);
+        assert.match(cells[4], /Finished: Arborec - G01/);
+        assert.match(cells[4], /Finished: Arborec - G02/);
+        assert.equal((cells[4].match(/<img /g) || []).length, 2);
+        assert.match(cells[5], /role="tooltip">Arborec/);
+        assert.match(cells[5], /role="tooltip">Nomad/);
+        assert.equal((cells[5].match(/<img /g) || []).length, 2);
         assert.doesNotMatch(tbody.innerHTML, /Winnu|Crimson/);
-        assert.match(tbody.innerHTML, /class="num">30<\/td>/);
+        assert.equal(cells[6], '23');
         assert.match(tbody.innerHTML, /Bob/);
         assert.equal(run('renderStandings._sortKey'), 'totalPts');
+        assert.match(html, /colspan="7"/);
     });
 
     test(`${season}: active race icons retain duplicate games and show unassigned races explicitly`, () => {

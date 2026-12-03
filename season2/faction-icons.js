@@ -20,6 +20,7 @@ function standingsParticipation(rows, player) {
     return {
         startedGames: played.filter(row => row.status === 'ongoing').length,
         activeRaces: played.filter(row => row.status === 'ongoing'),
+        finishedRaces: played.filter(row => row.status === 'finished'),
         winningRaces: played.filter(row => row.status === 'finished' && row.winner === 'true'),
         racesPlayed: [...new Set(played.map(row => row.race).filter(Boolean))].sort()
     };
