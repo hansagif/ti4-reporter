@@ -5,12 +5,12 @@ G01,Meciul 1,scheduled,lyxye,,,,false,,,,,,,
 G01,Meciul 1,scheduled,vRaul,,,,false,,,,,,,
 G01,Meciul 1,scheduled,Ciupi,,,,false,,,,,,,
 G01,Meciul 1,scheduled,Zuichy,,,,false,,,,,,,
-G02,Meciul 2,ongoing,jarodtou,Deepwrought Scholarate,8,3,false,1,false,31,Deepwrought Scholarate|Mentak Coalition|Nekro Virus|Mahact Gene-Sorcerers|Winnu|L1Z1X Mindnet,2,54,51
-G02,Meciul 2,ongoing,Hektor,Mahact Gene-Sorcerers,10,1,false,4,false,31,Deepwrought Scholarate|Mentak Coalition|Nekro Virus|Mahact Gene-Sorcerers|Winnu|L1Z1X Mindnet,5,65,43
-G02,Meciul 2,ongoing,Freak_Dog,L1Z1X Mindnet,8,4,false,6,true,31,Deepwrought Scholarate|Mentak Coalition|Nekro Virus|Mahact Gene-Sorcerers|Winnu|L1Z1X Mindnet,1,34,21
-G02,Meciul 2,ongoing,Luna,Nekro Virus,7,5,false,3,false,31,Deepwrought Scholarate|Mentak Coalition|Nekro Virus|Mahact Gene-Sorcerers|Winnu|L1Z1X Mindnet,4,31,172
-G02,Meciul 2,ongoing,Quacky,Mentak Coalition,9,2,false,2,false,31,Deepwrought Scholarate|Mentak Coalition|Nekro Virus|Mahact Gene-Sorcerers|Winnu|L1Z1X Mindnet,3,11,21
-G02,Meciul 2,ongoing,Sebastiannn,Winnu,0,6,false,5,false,31,Deepwrought Scholarate|Mentak Coalition|Nekro Virus|Mahact Gene-Sorcerers|Winnu|L1Z1X Mindnet,6,0,0
+G02,Meciul 2,finished,jarodtou,Deepwrought Scholarate,8,3,false,1,false,31,Deepwrought Scholarate|Mentak Coalition|Nekro Virus|Mahact Gene-Sorcerers|Winnu|L1Z1X Mindnet,2,54,51
+G02,Meciul 2,finished,Hektor,Mahact Gene-Sorcerers,10,1,true,4,false,31,Deepwrought Scholarate|Mentak Coalition|Nekro Virus|Mahact Gene-Sorcerers|Winnu|L1Z1X Mindnet,5,65,43
+G02,Meciul 2,finished,Freak_Dog,L1Z1X Mindnet,8,4,false,6,true,31,Deepwrought Scholarate|Mentak Coalition|Nekro Virus|Mahact Gene-Sorcerers|Winnu|L1Z1X Mindnet,1,34,21
+G02,Meciul 2,finished,Luna,Nekro Virus,7,5,false,3,false,31,Deepwrought Scholarate|Mentak Coalition|Nekro Virus|Mahact Gene-Sorcerers|Winnu|L1Z1X Mindnet,4,31,172
+G02,Meciul 2,finished,Quacky,Mentak Coalition,9,2,false,2,false,31,Deepwrought Scholarate|Mentak Coalition|Nekro Virus|Mahact Gene-Sorcerers|Winnu|L1Z1X Mindnet,3,11,21
+G02,Meciul 2,finished,Sebastiannn,Winnu,0,6,false,5,false,31,Deepwrought Scholarate|Mentak Coalition|Nekro Virus|Mahact Gene-Sorcerers|Winnu|L1Z1X Mindnet,6,0,0
 G03,Meciul 3,scheduled,Keyser,,,,false,,,,,,,
 G03,Meciul 3,scheduled,jarodtou,,,,false,,,,,,,
 G03,Meciul 3,scheduled,Ioan76,,,,false,,,,,,,
