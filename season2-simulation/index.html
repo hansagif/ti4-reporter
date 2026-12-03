@@ -338,20 +338,26 @@
     <main>
         <!-- Standings Tab -->
         <div id="tab-standings" class="tab-content active">
+            <div class="standings-scroll" role="region" aria-label="Standings table" tabindex="0">
             <table id="standings-table">
+                <colgroup>
+                    <col class="standings-position"><col class="standings-player"><col class="standings-win">
+                    <col class="standings-ongoing"><col class="standings-finished"><col class="standings-races"><col class="standings-points">
+                </colgroup>
                 <thead>
                     <tr>
                         <th>#</th>
                         <th data-sort="player">Player</th>
                         <th data-sort="wins">Win</th>
                         <th data-sort="startedGames">Ongoing Games</th>
-                        <th class="num" data-sort="finishedGames">Finished Games</th>
+                        <th data-sort="finishedGames">Finished Games</th>
                         <th>All Races Played</th>
                         <th class="num" data-sort="totalPts">Total Points</th>
                     </tr>
                 </thead>
                 <tbody></tbody>
             </table>
+            </div>
         </div>
 
         <!-- Games Overview Tab -->
