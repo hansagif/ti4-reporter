@@ -26,14 +26,22 @@ function standingsParticipation(rows, player) {
     };
 }
 
-function renderFactionIcons(races, context = '') {
-    const escape = value => String(value).replace(/[&<>"']/g, c =>
+function historicalPlayerNote(row) {
+    if (!row.played_by || row.played_by === row.player_name) return '';
+    return ` (played by ${row.played_by})`;
+}
+
+function escapePlayerText(value) {
+    return String(value).replace(/[&<>"']/g, c =>
         ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+}
+
+function renderFactionIcons(races, context = '') {
     return races.length ? `<div class="faction-icons">${races.map(entry => {
         const race = typeof entry === 'string' ? entry : entry.race;
         const name = race || 'Race TBD';
-        const label = escape(typeof entry === 'string' ? name
-            : `${context}: ${name} - ${entry.game_name || entry.game_id}`);
+        const label = escapePlayerText(typeof entry === 'string' ? name
+            : `${context}: ${name} - ${entry.game_name || entry.game_id}${historicalPlayerNote(entry)}`);
         const icon = FACTION_ICONS[race];
         return icon
             ? `<span class="faction-icon" tabindex="0" aria-label="${label}"><img src="../assets/factions/${icon}.png" alt="${label}" width="30" height="30"><span role="tooltip">${label}</span></span>`

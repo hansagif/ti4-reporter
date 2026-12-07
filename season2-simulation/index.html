@@ -724,7 +724,7 @@
                     const isWinner = p.winner === 'true';
                     const style = isWinner ? 'color:var(--green); font-weight:600; white-space:nowrap' : 'white-space:nowrap';
                     const shortRace = p.race ? p.race.split(' ')[0] : 'TBD';
-                    const label = `${p.player_name} (${shortRace})`;
+                    const label = `${escapePlayerText(p.player_name)}${escapePlayerText(historicalPlayerNote(p))} (${shortRace})`;
                     return `<td style="${style}" data-player="${p.player_name}">${label}</td>`;
                 }).join('');
                 // Pad to 6 columns if fewer players
@@ -851,7 +851,7 @@
             <tbody>
               ${sorted.map(r => `<tr>
                 <td>${scheduled ? '-' : r.rank}</td>
-                <td class="${r.winner === 'true' ? 'winner' : ''}">${r.player_name} ${r.winner === 'true' ? '👑' : ''}</td>
+                <td class="${r.winner === 'true' ? 'winner' : ''}">${escapePlayerText(r.player_name)}${escapePlayerText(historicalPlayerNote(r))} ${r.winner === 'true' ? '👑' : ''}</td>
                 <td>${r.race || 'TBD'}</td>
                 <td class="num">${scheduled ? '-' : r.vp}</td>
                 <td class="num">${scheduled ? '-' : r.rankPts}</td>
@@ -1023,7 +1023,7 @@
           <table>
             <thead><tr><th>Game</th><th>Status</th><th>Race</th><th>VP</th><th>Rank</th><th>Rank Pts</th><th>Total Pts</th><th>Result</th></tr></thead>
             <tbody>${rows.map(r => `<tr>
-              <td>${r.game_name}</td>
+              <td>${r.game_name}${escapePlayerText(historicalPlayerNote(r))}</td>
               <td><span class="badge badge-${r.status}">${r.status}</span></td>
               <td>${r.race || 'TBD'}</td>
               <td class="num">${r.status === 'scheduled' ? '-' : r.vp}</td>

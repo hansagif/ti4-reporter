@@ -25,10 +25,15 @@ Each season has its own data in `season1/data/` and `season2/data/`:
 - `players.csv` — player metadata
 
 Export your Google Sheets tabs as CSV and drop them in the matching season's `data/` directory.
-Season 2 has 13 scheduled games (G01–G13, named Meciul 1–13), with six players per
-game and six games per player. Races and results are unset, and bans are empty.
+Season 2 has 13 games (G01–G13, named Meciul 1–13), with six players per
+game and six games per player.
 Scheduled games appear in game reports and player history but do not count as played
 games or contribute to scores and race statistics.
+Quacky now uses the name `Quacky->Stefan`. Adrim replaced vRaul in the season
+slot; the result of G12 remains on that slot's standings and player sheet, but
+is marked as played by vRaul. The optional `played_by` game field preserves this
+history when reporting or reopening a game. The simulation also reflects the
+replacement and marks its fictional G12 accordingly. Season 1 remains unchanged.
 In the Season 2 admin, select one of the 13 existing games to report it:
 
 - **Player area:** race assignment, starting position (seat 1-6), number of turns,

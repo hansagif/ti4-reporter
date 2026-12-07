@@ -88,3 +88,11 @@ test('all 30 mapped faction assets exist and have PNG signatures', () => {
         assert.equal(buffer.subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
     }
 });
+
+test('finished game icon identifies the original player for replacement slots', () => {
+    const { run } = setup('season2');
+    const html = run(`renderFactionIcons([{
+        player_name: 'Adrim', played_by: 'vRaul', race: 'Ghosts of Creuss', game_name: 'Meciul 12'
+    }], 'Finished')`);
+    assert.match(html, /Finished: Ghosts of Creuss - Meciul 12 \(played by vRaul\)/);
+});

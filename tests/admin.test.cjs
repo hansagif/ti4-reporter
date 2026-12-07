@@ -70,6 +70,14 @@ test('partial update saves draft independently of player assignments', () => {
     assert.equal(rows[0].winner, 'false');
 });
 
+test('updating or reopening a replacement slot preserves the original player', () => {
+    const { run } = setup();
+    run("gamesData[0].player_name = 'Adrim'; gamesData[0].played_by = 'vRaul'");
+    assert.equal(run("readUpdate('G01', 'finish').rows[0].played_by"), 'vRaul');
+    run("gamesData = readUpdate('G01', 'finish').rows");
+    assert.equal(run("readUpdate('G01', 'reopen').rows[0].played_by"), 'vRaul');
+});
+
 test('empty scheduled games can be updated without invented results', () => {
     const { run, set } = setup();
     run('selectedBans = []; selectedPicks = [];');

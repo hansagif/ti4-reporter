@@ -130,7 +130,7 @@ function loadGame() {
     el('players').innerHTML = rows.map((row, i) => {
         const minutes = row.avg_turn_minutes;
         return `<tr>
-            <td>${escapeHTML(row.player_name)}</td>
+            <td>${escapeHTML(row.player_name)}${row.played_by && row.played_by !== row.player_name ? ` (played by ${escapeHTML(row.played_by)})` : ''}</td>
             <td><select id="race-${i}" aria-label="${escapeHTML(row.player_name)} race"></select></td>
             <td>${numberInput(i, 'seat', 'starting position', row.starting_position, 1, 6)}</td>
             <td>${numberInput(i, 'turns', 'turns', row.turns, 0)}</td>
