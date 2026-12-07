@@ -8,6 +8,8 @@
     <title>TI4 Reporter - Season 2 Simulation</title>
     <link rel="stylesheet" href="../season2/faction-icons.css">
     <script src="../season2/faction-icons.js"></script>
+    <link rel="stylesheet" href="../season2/league-progress.css">
+    <script src="../season2/league-progress.js"></script>
     <link rel="stylesheet" href="../season2/race-preference.css">
     <script src="../season2/race-preference.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
@@ -338,6 +340,7 @@
     <main>
         <!-- Standings Tab -->
         <div id="tab-standings" class="tab-content active">
+            <section id="league-progress" class="league-progress-card" aria-label="League progress"></section>
             <div class="standings-scroll" role="region" aria-label="Standings table" tabindex="0">
             <table id="standings-table">
                 <colgroup>
@@ -553,6 +556,7 @@
                 r.totalPts = r.rankPts;
             });
             setupTabs();
+            renderLeagueProgress(gamesData);
             renderStandings();
             renderGamesOverview();
             renderGameSelect();

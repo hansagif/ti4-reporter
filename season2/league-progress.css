@@ -1,0 +1,34 @@
+.league-progress-card {
+    max-width: 1400px;
+    margin: 0 auto 1.5rem;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+}
+.league-progress-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+.league-progress-heading h2 { font-size: 1rem; color: var(--text); margin-bottom: 0.3rem; }
+.league-progress-heading p, .league-progress-card > p { color: var(--text-muted); font-size: 0.85rem; }
+.league-progress-percent { color: var(--green); font-size: 1.35rem; font-weight: 700; white-space: nowrap; }
+.league-progress-percent span { color: var(--text-muted); font-size: 0.78rem; font-weight: 400; }
+.league-progress-track { display: flex; height: 14px; overflow: hidden; border-radius: 999px; background: #454d58; }
+.league-progress-finished { background: var(--green); }
+.league-progress-ongoing { background: var(--accent2); }
+.league-progress-legend { display: flex; flex-wrap: wrap; gap: 0.6rem 1.5rem; margin-top: 0.85rem; color: var(--text-muted); font-size: 0.83rem; }
+.league-progress-legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
+.league-progress-legend strong { color: var(--text); }
+.league-progress-dot { width: 9px; height: 9px; border-radius: 50%; }
+.league-progress-dot.finished { background: var(--green); }
+.league-progress-dot.ongoing { background: var(--accent2); }
+.league-progress-dot.remaining { background: #747e8c; }
+@media (max-width: 600px) {
+    .league-progress-card { padding: 1rem; }
+    .league-progress-heading { align-items: flex-start; }
+    .league-progress-legend { gap: 0.5rem 1rem; }
+}

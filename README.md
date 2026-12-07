@@ -87,6 +87,9 @@ six game scores are added together, including negative scores, for a maximum of
 90 points. Season 1 retains its original scoring rules.
 All Season 2 roster players appear in the standings, including players with no
 finished games, who start with zero points.
+Above the standings, league progress counts each game once: green for finished,
+orange for ongoing, and gray for remaining games (scheduled or abandoned). The
+completion percentage is based on finished games out of the full schedule.
 The standings columns are position, player, Win (one winning race icon per
 finished-game win), Ongoing Games, Finished Games, All Races Played, and Total
 Points. Ongoing and Finished Games show one race icon per game. Winning, ongoing

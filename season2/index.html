@@ -7,6 +7,8 @@
     <title>TI4 Reporter</title>
     <link rel="stylesheet" href="faction-icons.css">
     <script src="faction-icons.js"></script>
+    <link rel="stylesheet" href="league-progress.css">
+    <script src="league-progress.js"></script>
     <link rel="stylesheet" href="race-preference.css">
     <script src="race-preference.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
@@ -337,6 +339,7 @@
     <main>
         <!-- Standings Tab -->
         <div id="tab-standings" class="tab-content active">
+            <section id="league-progress" class="league-progress-card" aria-label="League progress"></section>
             <div class="standings-scroll" role="region" aria-label="Standings table" tabindex="0">
             <table id="standings-table">
                 <colgroup>
@@ -552,6 +555,7 @@
                 r.totalPts = r.rankPts;
             });
             setupTabs();
+            renderLeagueProgress(gamesData);
             renderStandings();
             renderGamesOverview();
             renderGameSelect();
