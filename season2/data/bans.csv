@@ -1,9 +1,4 @@
 game_id,race,type
-G10,Mahact Gene-Sorcerers,banned
-G10,Universities of Jol-Nar,banned
-G10,Deepwrought Scholarate,banned
-G10,Yssaril Tribes,banned
-G10,Embers of Muaat,banned
 G12,Firmament,banned
 G12,Embers of Muaat,banned
 G12,The Last Bastion,banned
@@ -19,3 +14,8 @@ G03,Universities of Jol-Nar,banned
 G03,The Last Bastion,banned
 G03,Naalu Collective,banned
 G03,Deepwrought Scholarate,banned
+G10,Mahact Gene-Sorcerers,banned
+G10,Universities of Jol-Nar,banned
+G10,Deepwrought Scholarate,banned
+G10,Yssaril Tribes,banned
+G10,Embers of Muaat,banned
