@@ -5,8 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TI4 Reporter</title>
-    <link rel="stylesheet" href="faction-icons.css">
-    <script src="faction-icons.js"></script>
+    <link rel="stylesheet" href="faction-icons.css?v=standings-20261231">
+    <script src="faction-icons.js?v=standings-20261231"></script>
     <link rel="stylesheet" href="league-progress.css">
     <script src="league-progress.js"></script>
     <link rel="stylesheet" href="race-preference.css">
@@ -355,8 +355,8 @@
                         <th data-sort="startedGames">Ongoing Games</th>
                         <th data-sort="finishedGames">Finished Games</th>
                         <th>All Races Played</th>
-                        <th class="num">Moves / Game</th>
-                        <th class="num">Avg Time / Move</th>
+                        <th class="num" data-sort="avgTurns" title="Sort by average moves per recorded finished game">Moves / Game</th>
+                        <th class="num" data-sort="avgTurnMinutes" title="Sort by average time per move">Avg Time / Move</th>
                         <th class="num" data-sort="totalPts">Total Points</th>
                     </tr>
                 </thead>
@@ -655,8 +655,11 @@
             if (!renderStandings._sortDir) renderStandings._sortDir = -1;
             const sortKey = renderStandings._sortKey;
             const sortDir = renderStandings._sortDir;
-            const isStr = typeof stats[0]?.[sortKey] === 'string';
-            stats.sort((a, b) => isStr ? sortDir * a[sortKey].localeCompare(b[sortKey]) : sortDir * (a[sortKey] - b[sortKey]));
+            stats.sort((a, b) => {
+                const left = a[sortKey], right = b[sortKey];
+                if (left == null || right == null) return left == null ? (right == null ? 0 : 1) : -1;
+                return sortDir * (typeof left === 'string' ? left.localeCompare(right) : left - right);
+            });
 
             const tbody = document.querySelector('#standings-table tbody');
             tbody.innerHTML = stats.map((s, i) => {

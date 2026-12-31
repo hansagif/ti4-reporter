@@ -98,12 +98,18 @@ and finished race icons retain duplicates for separate games; their tooltips
 identify the game and race.
 Ongoing games without an assigned race show "Race TBD" with the game name.
 Win, Ongoing Games and Finished Games can be sorted by their respective counts.
+Moves / Game sorts by average moves, and Avg Time / Move sorts by the unrounded
+average time. Missing values remain last in both ascending and descending order.
 Move statistics use finished games only: average and total moves use games with
 recorded turn counts, and average time per move is weighted by turn count across
 games with both a positive turn count and a recorded average time. Missing values
 are excluded, not counted as zero; the cell tooltip shows how many games are
 included. Average time is rounded to the nearest minute. Historical replacement
 slot statistics include the recorded moves of the original player.
+The Season 2 pages version their shared standings script and stylesheet in the
+asset URLs. When changing either asset in a way that affects standings markup,
+update both version query strings in both Season 2 pages to avoid mixing cached
+and current versions.
 Races Played shows each distinct assigned race from ongoing or finished games
 once, with its name in a tooltip on hover or keyboard focus. Scheduled and
 abandoned games do not count as active games or races played. Total Points counts

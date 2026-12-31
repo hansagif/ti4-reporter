@@ -22,20 +22,19 @@
 .faction-icon:focus-visible { outline: 2px solid var(--accent); }
 
 .standings-scroll {
-    max-width: 1400px;
     margin: 0 auto;
     overflow-x: auto;
 }
-#standings-table { table-layout: fixed; min-width: 1450px; }
+#standings-table { table-layout: fixed; min-width: 1360px; }
 #standings-table .standings-position { width: 50px; }
 #standings-table .standings-player { width: 150px; }
 #standings-table .standings-win { width: 175px; }
-#standings-table .standings-ongoing { width: 180px; }
-#standings-table .standings-finished { width: 180px; }
-#standings-table .standings-races { width: 220px; }
+#standings-table .standings-ongoing { width: 175px; }
+#standings-table .standings-finished { width: 175px; }
+#standings-table .standings-races { width: 185px; }
 #standings-table .standings-turns { width: 160px; }
 #standings-table .standings-timer { width: 155px; }
-#standings-table .standings-points { width: 110px; }
+#standings-table .standings-points { width: 135px; }
 #standings-table th, #standings-table td { vertical-align: middle; }
 #standings-table .faction-icons { align-items: center; }
 #standings-table td:nth-child(2) { overflow-wrap: anywhere; }

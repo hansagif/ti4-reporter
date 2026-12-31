@@ -23,6 +23,15 @@ function setup(season) {
 }
 
 for (const season of ['season2', 'season2-simulation']) {
+    test(`${season}: standings assets have matching cache versions`, () => {
+        const { html } = setup(season);
+        const css = html.match(/href="(?:\.\.\/season2\/)?faction-icons\.css\?v=([^"]+)"/);
+        const js = html.match(/src="(?:\.\.\/season2\/)?faction-icons\.js\?v=([^"]+)"/);
+        assert.ok(css, 'standings stylesheet must have a cache version');
+        assert.ok(js, 'standings script must have a cache version');
+        assert.equal(css[1], js[1]);
+    });
+
     test(`${season}: nine columns with race icons and finished-game move statistics`, () => {
         const { run, tbody, html } = setup(season);
         const header = html.match(/<table id="standings-table">([\s\S]*?)<\/thead>/)[1];
@@ -87,6 +96,44 @@ for (const season of ['season2', 'season2-simulation']) {
         assert.equal(missing.avgTurnMinutes, null);
         const zero = run("standingsParticipation([{player_name:'Alice',status:'finished',turns:'2',avg_turn_minutes:'0'}], 'Alice')");
         assert.equal(zero.avgTurnMinutes, 0);
+    });
+
+    test(`${season}: move and time headers sort both directions with missing values last`, () => {
+        const html = fs.readFileSync(path.join(root, season, 'index.html'), 'utf8');
+        const script = html.match(/<script>([\s\S]*?)<\/script>/)[1].replace(/init\(\);/, '');
+        const tbody = { innerHTML: '' };
+        const headers = ['avgTurns', 'avgTurnMinutes'].map(key => ({
+            dataset: { sort: key }, classList: { add() {}, remove() {} }
+        }));
+        const context = vm.createContext({
+            document: {
+                querySelector: () => tbody,
+                getElementById: () => ({ querySelectorAll: () => headers }),
+                addEventListener() {}
+            },
+            window: { addEventListener() {} }
+        });
+        vm.runInContext(icons + '\n' + script, context);
+        vm.runInContext(`
+            playersData = [{player_name:'Missing'}, {player_name:'Slow'}, {player_name:'Fast'}, {player_name:'Zero'}];
+            gamesData = [
+                {player_name:'Slow',status:'finished',turns:'40',avg_turn_minutes:'60',winner:'false',vp:0,totalPts:0},
+                {player_name:'Fast',status:'finished',turns:'20',avg_turn_minutes:'15',winner:'false',vp:0,totalPts:0},
+                {player_name:'Zero',status:'finished',turns:'0',avg_turn_minutes:'0',winner:'false',vp:0,totalPts:0}
+            ];
+            renderStandings();
+        `, context);
+        const names = () => [...tbody.innerHTML.matchAll(/<tr>\s*<td>\d+<\/td>\s*<td>([^<]+)<\/td>/g)].map(match => match[1]);
+        assert.match(html, /data-sort="avgTurns"/);
+        assert.match(html, /data-sort="avgTurnMinutes"/);
+        headers[0].onclick();
+        assert.deepEqual(names(), ['Slow', 'Fast', 'Zero', 'Missing']);
+        headers[0].onclick();
+        assert.deepEqual(names(), ['Zero', 'Fast', 'Slow', 'Missing']);
+        headers[1].onclick();
+        assert.deepEqual(names(), ['Slow', 'Fast', 'Missing', 'Zero']);
+        headers[1].onclick();
+        assert.deepEqual(names(), ['Fast', 'Slow', 'Missing', 'Zero']);
     });
 
     test(`${season}: active race icons retain duplicate games and show unassigned races explicitly`, () => {
