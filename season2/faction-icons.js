@@ -17,13 +17,36 @@ const FACTION_ICONS = {
 function standingsParticipation(rows, player) {
     const played = rows.filter(row => row.player_name === player
         && (row.status === 'ongoing' || row.status === 'finished'));
+    const finishedRaces = played.filter(row => row.status === 'finished');
+    const recordedTurns = finishedRaces.filter(row =>
+        row.turns != null && String(row.turns).trim() !== ''
+        && Number.isSafeInteger(Number(row.turns)) && Number(row.turns) >= 0);
+    const timedGames = recordedTurns.filter(row =>
+        Number(row.turns) > 0 && row.avg_turn_minutes != null
+        && String(row.avg_turn_minutes).trim() !== ''
+        && Number.isFinite(Number(row.avg_turn_minutes)) && Number(row.avg_turn_minutes) >= 0);
+    const totalTurns = recordedTurns.reduce((sum, row) => sum + Number(row.turns), 0);
+    const timedTurns = timedGames.reduce((sum, row) => sum + Number(row.turns), 0);
+    const totalMinutes = timedGames.reduce((sum, row) =>
+        sum + Number(row.turns) * Number(row.avg_turn_minutes), 0);
     return {
         startedGames: played.filter(row => row.status === 'ongoing').length,
         activeRaces: played.filter(row => row.status === 'ongoing'),
-        finishedRaces: played.filter(row => row.status === 'finished'),
+        finishedRaces,
         winningRaces: played.filter(row => row.status === 'finished' && row.winner === 'true'),
-        racesPlayed: [...new Set(played.map(row => row.race).filter(Boolean))].sort()
+        racesPlayed: [...new Set(played.map(row => row.race).filter(Boolean))].sort(),
+        recordedTurnGames: recordedTurns.length,
+        totalTurns,
+        avgTurns: recordedTurns.length ? totalTurns / recordedTurns.length : null,
+        timedGames: timedGames.length,
+        avgTurnMinutes: timedTurns ? totalMinutes / timedTurns : null
     };
+}
+
+function formatAverageTurnTime(minutes) {
+    if (minutes === null) return '-';
+    const rounded = Math.round(minutes);
+    return `${Math.floor(rounded / 60)}h ${String(rounded % 60).padStart(2, '0')}m`;
 }
 
 function historicalPlayerNote(row) {

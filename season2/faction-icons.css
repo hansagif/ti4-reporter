@@ -26,15 +26,18 @@
     margin: 0 auto;
     overflow-x: auto;
 }
-#standings-table { table-layout: fixed; min-width: 1000px; }
-#standings-table .standings-position { width: 4%; }
-#standings-table .standings-player { width: 13%; }
-#standings-table .standings-win { width: 9%; }
-#standings-table .standings-ongoing { width: 18%; }
-#standings-table .standings-finished { width: 18%; }
-#standings-table .standings-races { width: 26%; }
-#standings-table .standings-points { width: 12%; }
+#standings-table { table-layout: fixed; min-width: 1450px; }
+#standings-table .standings-position { width: 50px; }
+#standings-table .standings-player { width: 150px; }
+#standings-table .standings-win { width: 175px; }
+#standings-table .standings-ongoing { width: 180px; }
+#standings-table .standings-finished { width: 180px; }
+#standings-table .standings-races { width: 220px; }
+#standings-table .standings-turns { width: 160px; }
+#standings-table .standings-timer { width: 155px; }
+#standings-table .standings-points { width: 110px; }
 #standings-table th, #standings-table td { vertical-align: middle; }
 #standings-table .faction-icons { align-items: center; }
 #standings-table td:nth-child(2) { overflow-wrap: anywhere; }
+#standings-table .standings-turn-detail { display: block; color: var(--text-muted); font-size: 0.75rem; margin-top: 0.2rem; }
 .standings-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }

@@ -91,12 +91,19 @@ Above the standings, league progress counts each game once: green for finished,
 orange for ongoing, and gray for remaining games (scheduled or abandoned). The
 completion percentage is based on finished games out of the full schedule.
 The standings columns are position, player, Win (one winning race icon per
-finished-game win), Ongoing Games, Finished Games, All Races Played, and Total
-Points. Ongoing and Finished Games show one race icon per game. Winning, ongoing
+finished-game win), Ongoing Games, Finished Games, All Races Played, Moves /
+Game (average and total), Avg Time / Move, and Total Points. Ongoing and Finished
+Games show one race icon per game. Winning, ongoing
 and finished race icons retain duplicates for separate games; their tooltips
 identify the game and race.
 Ongoing games without an assigned race show "Race TBD" with the game name.
 Win, Ongoing Games and Finished Games can be sorted by their respective counts.
+Move statistics use finished games only: average and total moves use games with
+recorded turn counts, and average time per move is weighted by turn count across
+games with both a positive turn count and a recorded average time. Missing values
+are excluded, not counted as zero; the cell tooltip shows how many games are
+included. Average time is rounded to the nearest minute. Historical replacement
+slot statistics include the recorded moves of the original player.
 Races Played shows each distinct assigned race from ongoing or finished games
 once, with its name in a tooltip on hover or keyboard focus. Scheduled and
 abandoned games do not count as active games or races played. Total Points counts

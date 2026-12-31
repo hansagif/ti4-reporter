@@ -345,7 +345,8 @@
             <table id="standings-table">
                 <colgroup>
                     <col class="standings-position"><col class="standings-player"><col class="standings-win">
-                    <col class="standings-ongoing"><col class="standings-finished"><col class="standings-races"><col class="standings-points">
+                    <col class="standings-ongoing"><col class="standings-finished"><col class="standings-races">
+                    <col class="standings-turns"><col class="standings-timer"><col class="standings-points">
                 </colgroup>
                 <thead>
                     <tr>
@@ -355,6 +356,8 @@
                         <th data-sort="startedGames">Ongoing Games</th>
                         <th data-sort="finishedGames">Finished Games</th>
                         <th>All Races Played</th>
+                        <th class="num">Moves / Game</th>
+                        <th class="num">Avg Time / Move</th>
                         <th class="num" data-sort="totalPts">Total Points</th>
                     </tr>
                 </thead>
@@ -659,7 +662,7 @@
             const tbody = document.querySelector('#standings-table tbody');
             tbody.innerHTML = stats.map((s, i) => {
                 const crown = s.wins >= 6 ? ' 👑' : '';
-                const qualLine = i === 5 ? '<tr><td colspan="7" style="border-bottom:2px solid var(--accent2); padding:0;"></td></tr>' : '';
+                const qualLine = i === 5 ? '<tr><td colspan="9" style="border-bottom:2px solid var(--accent2); padding:0;"></td></tr>' : '';
                 return `<tr>
         <td>${i + 1}</td>
         <td>${s.player}${crown}</td>
@@ -667,6 +670,8 @@
         <td>${renderFactionIcons(s.activeRaces, 'Playing')}</td>
         <td>${renderFactionIcons(s.finishedRaces, 'Finished')}</td>
         <td>${renderFactionIcons(s.racesPlayed)}</td>
+        <td class="num" title="Finished games with recorded moves: ${s.recordedTurnGames} of ${s.finishedGames}">${s.avgTurns === null ? '-' : `${s.avgTurns.toFixed(1)} avg<span class="standings-turn-detail">${s.totalTurns} total</span>`}</td>
+        <td class="num" title="Weighted by moves across ${s.timedGames} finished games with recorded time and moves">${formatAverageTurnTime(s.avgTurnMinutes)}</td>
         <td class="num">${s.totalPts}</td>
       </tr>${qualLine}`;
             }).join('');

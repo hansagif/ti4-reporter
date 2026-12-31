@@ -23,17 +23,17 @@ function setup(season) {
 }
 
 for (const season of ['season2', 'season2-simulation']) {
-    test(`${season}: seven columns with separate win, ongoing, finished and all-race icons`, () => {
+    test(`${season}: nine columns with race icons and finished-game move statistics`, () => {
         const { run, tbody, html } = setup(season);
         const header = html.match(/<table id="standings-table">([\s\S]*?)<\/thead>/)[1];
         const headers = [...header.matchAll(/<th[^>]*>([^<]*)<\/th>/g)].map(match => match[1]);
-        assert.deepEqual(headers, ['#', 'Player', 'Win', 'Ongoing Games', 'Finished Games', 'All Races Played', 'Total Points']);
+        assert.deepEqual(headers, ['#', 'Player', 'Win', 'Ongoing Games', 'Finished Games', 'All Races Played', 'Moves / Game', 'Avg Time / Move', 'Total Points']);
         run(`
             playersData = [{player_name: 'Alice'}, {player_name: 'Bob'}];
             gamesData = [
-                {player_name:'Alice', game_id:'G01', status:'finished', race:'Arborec', winner:'true', totalPts:15, vp:10},
-                {player_name:'Alice', game_id:'G02', status:'finished', race:'Arborec', winner:'false', totalPts:8, vp:8},
-                {player_name:'Alice', game_id:'G03', status:'ongoing', race:'Nomad', totalPts:8, vp:4},
+                {player_name:'Alice', game_id:'G01', status:'finished', race:'Arborec', winner:'true', totalPts:15, vp:10, turns:'10', avg_turn_minutes:'60'},
+                {player_name:'Alice', game_id:'G02', status:'finished', race:'Arborec', winner:'false', totalPts:8, vp:8, turns:'30', avg_turn_minutes:'20'},
+                {player_name:'Alice', game_id:'G03', status:'ongoing', race:'Nomad', totalPts:8, vp:4, turns:'100', avg_turn_minutes:'100'},
                 {player_name:'Alice', status:'scheduled', race:'Winnu', totalPts:0, vp:0},
                 {player_name:'Alice', status:'abandoned', race:'Crimson', totalPts:0, vp:0}
             ];
@@ -42,7 +42,7 @@ for (const season of ['season2', 'season2-simulation']) {
         assert.doesNotMatch(tbody.innerHTML, /⭐/u);
         const firstRow = tbody.innerHTML.match(/<tr>([\s\S]*?)<\/tr>/)[1];
         const cells = [...firstRow.matchAll(/<td(?: [^>]*)?>([\s\S]*?)<\/td>/g)].map(match => match[1]);
-        assert.equal(cells.length, 7);
+        assert.equal(cells.length, 9);
         assert.equal(cells[1], 'Alice');
         assert.match(cells[2], /Won: Arborec - G01/);
         assert.doesNotMatch(cells[2], /G02/);
@@ -54,10 +54,39 @@ for (const season of ['season2', 'season2-simulation']) {
         assert.match(cells[5], /role="tooltip">Nomad/);
         assert.equal((cells[5].match(/<img /g) || []).length, 2);
         assert.doesNotMatch(tbody.innerHTML, /Winnu|Crimson/);
-        assert.equal(cells[6], '23');
+        assert.match(cells[6], /20\.0 avg/);
+        assert.match(cells[6], /40 total/);
+        assert.equal(cells[7], '0h 30m');
+        assert.equal(cells[8], '23');
         assert.match(tbody.innerHTML, /Bob/);
         assert.equal(run('renderStandings._sortKey'), 'totalPts');
-        assert.match(html, /colspan="7"/);
+        assert.match(html, /colspan="9"/);
+    });
+
+    test(`${season}: excludes missing records, retains zero values and rounds weighted time`, () => {
+        const { run } = setup(season);
+        const result = run(`standingsParticipation([
+            {player_name:'Alice', status:'finished', turns:'10', avg_turn_minutes:'61'},
+            {player_name:'Alice', status:'finished', turns:'30', avg_turn_minutes:'20'},
+            {player_name:'Alice', status:'finished', turns:'', avg_turn_minutes:'80'},
+            {player_name:'Alice', status:'finished', turns:'0', avg_turn_minutes:'20'},
+            {player_name:'Alice', status:'finished', turns:'10', avg_turn_minutes:''},
+            {player_name:'Alice', status:'ongoing', turns:'100', avg_turn_minutes:'200'},
+            {player_name:'Bob', status:'finished', turns:'10', avg_turn_minutes:'90'}
+        ], 'Alice')`);
+        assert.equal(result.recordedTurnGames, 4);
+        assert.equal(result.totalTurns, 50);
+        assert.equal(result.avgTurns, 12.5);
+        assert.equal(result.timedGames, 2);
+        assert.equal(result.avgTurnMinutes, 30.25);
+        assert.equal(run('formatAverageTurnTime(30.25)'), '0h 30m');
+        assert.equal(run('formatAverageTurnTime(59.6)'), '1h 00m');
+        assert.equal(run('formatAverageTurnTime(null)'), '-');
+        const missing = run("standingsParticipation([{player_name:'Alice',status:'finished',turns:'',avg_turn_minutes:''}], 'Alice')");
+        assert.equal(missing.avgTurns, null);
+        assert.equal(missing.avgTurnMinutes, null);
+        const zero = run("standingsParticipation([{player_name:'Alice',status:'finished',turns:'2',avg_turn_minutes:'0'}], 'Alice')");
+        assert.equal(zero.avgTurnMinutes, 0);
     });
 
     test(`${season}: active race icons retain duplicate games and show unassigned races explicitly`, () => {
